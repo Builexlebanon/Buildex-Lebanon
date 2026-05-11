@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training Registration — Buildex Lebanon</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #0d2d3a;
+    --teal:   #1A8FA0;
+    --cyan:   #4ecfdf;
+    --gold:   #C9A84C;
+    --lteal:  #e8f6f8;
+    --lgray:  #f7f8fa;
+    --border: #dde3e7;
+    --text:   #1a2b33;
+    --muted:  #6b8090;
+    --error:  #c0392b;
+    --success:#1e7e34;
+    --white:  #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f0f4f6;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo-block { display: flex; flex-direction: column; gap: 2px; }
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.5px;
+  }
+  .logo-tagline {
+    font-size: 10px;
+    font-weight: 300;
+    color: var(--cyan);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .header-badge {
+    background: var(--teal);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── HERO BANNER ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a4a5c 60%, var(--teal) 100%);
+    padding: 52px 32px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234ecfdf' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-label {
+    display: inline-block;
+    background: rgba(78,207,223,0.15);
+    border: 1px solid rgba(78,207,223,0.4);
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--cyan); }
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+  }
+  .progress-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 20px 32px;
+    display: flex;
+    gap: 0;
+    align-items: center;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    position: relative;
+  }
+  .step:not(:last-child)::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    margin: 0 12px;
+    transition: background 0.3s;
+  }
+  .step.done:not(:last-child)::after { background: var(--teal); }
+  .step-circle {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+  .step.active .step-circle { background: var(--teal); color: white; box-shadow: 0 0 0 4px rgba(26,143,160,0.2); }
+  .step.done .step-circle { background: var(--navy); color: white; }
+  .step-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 8px;
+    white-space: nowrap;
+    transition: color 0.3s;
+  }
+  .step.active .step-label { color: var(--teal); font-weight: 600; }
+  .step.done .step-label { color: var(--navy); }
+
+  /* ── FORM WRAPPER ── */
+  .form-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 32px 60px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(13,45,58,0.07);
+    overflow: hidden;
+    margin-bottom: 20px;
+    display: none;
+    animation: fadeUp 0.35s ease;
+  }
+  .card.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card-header {
+    background: linear-gradient(90deg, var(--navy) 0%, #1a3f50 100%);
+    padding: 22px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .card-icon {
+    width: 44px; height: 44px;
+    background: rgba(78,207,223,0.15);
+    border: 1px solid rgba(78,207,223,0.3);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .card-header-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+  .card-header-text p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+  }
+  .card-body { padding: 32px; }
+
+  /* ── FORM ELEMENTS ── */
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .field-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .field-grid.cols-1 { grid-template-columns: 1fr; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.span-2 { grid-column: span 2; }
+  .field.span-3 { grid-column: span 3; }
+
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  label .req { color: var(--teal); margin-left: 2px; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 4px rgba(26,143,160,0.1);
+  }
+  input.error, select.error, textarea.error {
+    border-color: var(--error);
+    box-shadow: 0 0 0 4px rgba(192,57,43,0.08);
+  }
+  .error-msg {
+    font-size: 11px;
+    color: var(--error);
+    font-weight: 500;
+    display: none;
+  }
+  .error-msg.show { display: block; }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231A8FA0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 38px;
+    cursor: pointer;
+  }
+  textarea { resize: vertical; min-height: 100px; }
+  .hint {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  /* ── RADIO / CHECKBOX ── */
+  .radio-group, .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .radio-opt, .check-opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 10px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    transition: all 0.2s;
+    background: var(--lgray);
+    user-select: none;
+  }
+  .radio-opt:hover, .check-opt:hover {
+    border-color: var(--teal);
+    background: var(--lteal);
+  }
+  .radio-opt input, .check-opt input { display: none; }
+  .radio-opt.selected, .check-opt.selected {
+    border-color: var(--teal);
+    background: var(--lteal);
+    color: var(--teal);
+    font-weight: 600;
+  }
+  .radio-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .radio-opt.selected .radio-dot {
+    border-color: var(--teal);
+    background: var(--teal);
+    box-shadow: inset 0 0 0 3px white;
+  }
+  .check-box {
+    width: 16px; height: 16px;
+    border-radius: 4px;
+    border: 2px solid var(--border);
+    transition: all 0.2s;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .check-opt.selected .check-box {
+    border-color: var(--teal);
+    background: var(--teal);
+  }
+  .check-opt.selected .check-box::after {
+    content: '✓';
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  /* ── COURSE CARD SELECTOR ── */
+  .course-search {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .course-search input {
+    padding-left: 42px;
+  }
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 16px;
+    pointer-events: none;
+  }
+  .pillar-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .pillar-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: var(--lgray);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--muted);
+  }
+  .pillar-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .pillar-btn.active { background: var(--teal); border-color: var(--teal); color: white; font-weight: 600; }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .courses-grid::-webkit-scrollbar { width: 6px; }
+  .courses-grid::-webkit-scrollbar-track { background: var(--lgray); border-radius: 3px; }
+  .courses-grid::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+  .course-card {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--lgray);
+    position: relative;
+  }
+  .course-card:hover {
+    border-color: var(--teal);
+    background: var(--lteal);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(26,143,160,0.1);
+  }
+  .course-card.selected {
+    border-color: var(--teal);
+    background: var(--lteal);
+    box-shadow: 0 0 0 3px rgba(26,143,160,0.15);
+  }
+  .course-card .check-mark {
+    position: absolute;
+    top: 10px; right: 10px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: white;
+    font-size: 11px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+  .course-card.selected .check-mark { display: flex; }
+  .course-pillar-tag {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+  .course-num {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .course-title-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .course-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .course-meta span {
+    font-size: 10px;
+    color: var(--muted);
+    background: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .no-results {
+    grid-column: span 2;
+    text-align: center;
+    padding: 32px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* ── PRICING DISPLAY ── */
+  .pricing-display {
+    background: var(--lteal);
+    border: 1.5px solid rgba(26,143,160,0.2);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 20px;
+    display: none;
+  }
+  .pricing-display.show { display: block; }
+  .pricing-display h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--navy);
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .pricing-tiers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .pricing-tier {
+    background: white;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .pricing-tier:hover { border-color: var(--teal); }
+  .pricing-tier.selected { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(26,143,160,0.15); }
+  .pricing-tier .tier-name { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .pricing-tier .tier-price { font-size: 20px; font-weight: 700; color: var(--navy); }
+  .pricing-tier .tier-price span { font-size: 11px; font-weight: 400; color: var(--muted); }
+  .pricing-tier.early-bird .tier-price { color: var(--teal); }
+  .pricing-tier .tier-note { font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--teal);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--lteal);
+  }
+
+  /* ── SUMMARY CARD ── */
+  .summary-box {
+    background: var(--lgray);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row .s-label { color: var(--muted); font-weight: 500; }
+  .summary-row .s-value { color: var(--navy); font-weight: 600; text-align: right; max-width: 60%; }
+  .summary-total {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+  }
+  .summary-total .t-label { color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 500; }
+  .summary-total .t-price { color: var(--cyan); font-size: 24px; font-weight: 700; font-family: 'Playfair Display', serif; }
+
+  /* ── NAVIGATION BUTTONS ── */
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    gap: 12px;
+  }
+  .btn {
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .btn-back {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+  }
+  .btn-back:hover { border-color: var(--navy); color: var(--navy); }
+  .btn-next {
+    background: var(--teal);
+    color: white;
+    box-shadow: 0 4px 14px rgba(26,143,160,0.35);
+    flex: 1;
+    max-width: 280px;
+  }
+  .btn-next:hover {
+    background: #157a8a;
+    box-shadow: 0 6px 20px rgba(26,143,160,0.45);
+    transform: translateY(-1px);
+  }
+  .btn-submit {
+    background: var(--navy);
+    color: white;
+    flex: 1;
+    max-width: 280px;
+    box-shadow: 0 4px 14px rgba(13,45,58,0.3);
+  }
+  .btn-submit:hover { background: #0a2230; transform: translateY(-1px); }
+
+  /* ── SUCCESS PAGE ── */
+  .success-page {
+    display: none;
+    text-align: center;
+    padding: 60px 32px;
+  }
+  .success-page.show { display: block; }
+  .success-icon {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--teal), var(--cyan));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 24px;
+    box-shadow: 0 8px 30px rgba(26,143,160,0.35);
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+  .success-page h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .success-page p { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 480px; margin: 0 auto 24px; }
+  .success-ref {
+    background: var(--lteal);
+    border: 1.5px solid rgba(26,143,160,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    display: inline-block;
+    margin-bottom: 32px;
+  }
+  .success-ref .ref-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 6px; }
+  .success-ref .ref-num { font-size: 22px; font-weight: 700; color: var(--navy); font-family: 'Playfair Display', serif; }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--navy);
+    padding: 28px 32px;
+    text-align: center;
+    margin-top: 40px;
+  }
+  .site-footer p { color: rgba(255,255,255,0.5); font-size: 12px; line-height: 1.8; }
+  .site-footer a { color: var(--cyan); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .field-grid { grid-template-columns: 1fr; }
+    .field-grid.cols-3 { grid-template-columns: 1fr; }
+    .field.span-2, .field.span-3 { grid-column: span 1; }
+    .courses-grid { grid-template-columns: 1fr; }
+    .pricing-tiers { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 26px; }
+    .progress-inner { padding: 16px; gap: 4px; }
+    .step-label { display: none; }
+    .form-wrapper { padding: 16px 16px 40px; }
+    .card-body { padding: 20px; }
+    .card-header { padding: 18px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo-name">Buildex Lebanon</div>
+      <div class="logo-tagline">Unlocking Potential · Driving Growth</div>
+    </div>
+    <div class="header-badge">Training Registration 2026</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">40 Courses · 8 Pillars · Online Delivery</div>
+  <h1>Register for a <span>Training Course</span></h1>
+  <p>Complete the form below to secure your place. You'll receive a confirmation email with payment instructions within 24 hours.</p>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="step active" id="step-ind-1">
+      <div class="step-circle">1</div>
+      <span class="step-label">Your Details</span>
+    </div>
+    <div class="step" id="step-ind-2">
+      <div class="step-circle">2</div>
+      <span class="step-label">Course Selection</span>
+    </div>
+    <div class="step" id="step-ind-3">
+      <div class="step-circle">3</div>
+      <span class="step-label">Organisation</span>
+    </div>
+    <div class="step" id="step-ind-4">
+      <div class="step-circle">4</div>
+      <span class="step-label">Review & Submit</span>
+    </div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="form-wrapper">
+
+  <!-- ── STEP 1: PERSONAL DETAILS ── -->
+  <div class="card active" id="card-1">
+    <div class="card-header">
+      <div class="card-icon">👤</div>
+      <div class="card-header-text">
+        <h2>Your Personal Details</h2>
+        <p>Tell us about yourself so we can personalise your learning experience</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Basic Information</div>
+      <div class="field-grid">
+        <div class="field">
+          <label>First Name <span class="req">*</span></label>
+          <input type="text" id="firstName" placeholder="e.g. Yara">
+          <span class="error-msg" id="err-firstName">Please enter your first name</span>
+        </div>
+        <div class="field">
+          <label>Last Name <span class="req">*</span></label>
+          <input type="text" id="lastName" placeholder="e.g. Ghantous">
+          <span class="error-msg" id="err-lastName">Please enter your last name</span>
+        </div>
+        <div class="field">
+          <label>Email Address <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="you@organisation.com">
+          <span class="error-msg" id="err-email">Please enter a valid email address</span>
+        </div>
+        <div class="field">
+          <label>Phone / WhatsApp <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="+961 7X XXX XXX">
+          <span class="error-msg" id="err-phone">Please enter your phone number</span>
+        </div>
+        <div class="field">
+          <label>Country of Residence <span class="req">*</span></label>
+          <select id="country">
+            <option value="">— Select country —</option>
+            <option>Lebanon</option>
+            <option>Jordan</option>
+            <option>Saudi Arabia</option>
+            <option>United Arab Emirates</option>
+            <option>Kuwait</option>
+            <option>Qatar</option>
+            <option>Bahrain</option>
+            <option>Oman</option>
+            <option>Egypt</option>
+            <option>Iraq</option>
+            <option>Palestine</option>
+            <option>Syria</option>
+            <option>Morocco</option>
+            <option>Tunisia</option>
+            <option>Algeria</option>
+            <option>Nigeria</option>
+            <option>Kenya</option>
+            <option>Ethiopia</option>
+            <option>Ghana</option>
+            <option>Senegal</option>
+            <option>France</option>
+            <option>United Kingdom</option>
+            <option>Germany</option>
+            <option>United States</option>
+            <option>Canada</option>
+            <option>Australia</option>
+            <option>Other</option>
+          </select>
+          <span class="error-msg" id="err-country">Please select your country</span>
+        </div>
+        <div class="field">
+          <label>Preferred Language <span class="req">*</span></label>
+          <div class="radio-group" id="lang-group">
+            <label class="radio-opt selected" onclick="selectRadio(this,'lang-group','Arabic')">
+              <input type="radio" name="language" value="Arabic" checked>
+              <div class="radio-dot"></div> Arabic
+            </label>
+            <label class="radio-opt" onclick="selectRadio(this,'lang-group','English')">
+              <input type="radio" name="language" value="English">
+              <div class="radio-dot"></div> English
+            </label>
+            <label class="radio-opt" onclick="selectRadio(this,'lang-group','Both')">
+              <input type="radio" name="language" value="Both">
+              <div class="radio-dot"></div> Both
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <div class="section-label">Professional Background</div>
+      <div class="field-grid">
+        <div class="field">
+          <label>Job Title <span class="req">*</span></label>
+          <input type="text" id="jobTitle" placeholder="e.g. Project Manager">
+          <span class="error-msg" id="err-jobTitle">Please enter your job title</span>
+        </div>
+        <div class="field">
+          <label>Years of Experience</label>
+          <select id="experience">
+            <option value="">— Select —</option>
+            <option>Less than 1 year</option>
+            <option>1–3 years</option>
+            <option>3–5 years</option>
+            <option>5–10 years</option>
+            <option>10–15 years</option>
+            <option>15+ years</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Sector <span class="req">*</span></label>
+          <select id="sector">
+            <option value="">— Select sector —</option>
+            <option>Private Sector / Corporate</option>
+            <option>MSME / Small Business</option>
+            <option>NGO / Civil Society</option>
+            <option>INGO / International Organisation</option>
+            <option>UN Agency</option>
+            <option>Government / Public Sector</option>
+            <option>Consulting / Freelance</option>
+            <option>Academia / Education</option>
+            <option>Startup / Entrepreneur</option>
+            <option>Other</option>
+          </select>
+          <span class="error-msg" id="err-sector">Please select your sector</span>
+        </div>
+        <div class="field">
+          <label>How did you hear about us?</label>
+          <select id="source">
+            <option value="">— Select —</option>
+            <option>LinkedIn</option>
+            <option>WhatsApp / Referral</option>
+            <option>Instagram / Social Media</option>
+            <option>Email Newsletter</option>
+            <option>Google Search</option>
+            <option>Previous Buildex Training</option>
+            <option>Partner Organisation</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="nav-buttons" style="justify-content:flex-end; margin-top:28px;">
+        <button class="btn btn-next" onclick="goToStep(2)">Continue to Course Selection →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STEP 2: COURSE SELECTION ── -->
+  <div class="card" id="card-2">
+    <div class="card-header">
+      <div class="card-icon">📚</div>
+      <div class="card-header-text">
+        <h2>Course Selection</h2>
+        <p>Choose your course and preferred pricing tier</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Find Your Course</div>
+
+      <div class="pillar-filter" id="pillarFilter">
+        <button class="pillar-btn active" onclick="filterPillar(this,'all')">All Pillars</button>
+        <button class="pillar-btn" onclick="filterPillar(this,'Strategy')">Strategy</button>
+        <button class="pillar-btn" onclick="filterPillar(this,'Leadership')">Leadership</button>
+        <button class="pillar-btn" onclick="filterPillar(this,'Marketing')">Marketing</button>
+        <button class="pillar-btn" onclick="filterPillar(this,'AI & Digital')">AI & Digital</button>
+        <button class="pillar-btn" onclick="filterPillar(this,'Finance')">Finance</button>
+        <button class="pillar-btn" onclick="filterPillar(this,'Grants & MEL')">Grants & MEL</button>
+        <button class="pillar-btn" onclick="filterPillar(this,'Sustainability')">Sustainability</button>
+        <button class="pillar-btn" onclick="filterPillar(this,'Soft Skills')">Soft Skills</button>
+      </div>
+
+      <div class="course-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="courseSearch" placeholder="Search courses by name or keyword..." oninput="filterCourses()">
+      </div>
+
+      <div class="courses-grid" id="coursesGrid"></div>
+      <span class="error-msg" id="err-course" style="margin-top:8px; display:none;">Please select a course</span>
+
+      <!-- PRICING DISPLAY -->
+      <div class="pricing-display" id="pricingDisplay">
+        <h4>💰 Select Your Pricing Tier</h4>
+        <div class="pricing-tiers" id="pricingTiers"></div>
+        <p class="hint" style="margin-top:12px;">Org Flat covers up to 15 participants. Groups of 16+ receive a custom quote.</p>
+      </div>
+      <span class="error-msg" id="err-tier" style="margin-top:8px;"></span>
+
+      <hr class="divider">
+      <div class="section-label">Preferred Start Date</div>
+      <div class="field-grid">
+        <div class="field">
+          <label>Preferred Month <span class="req">*</span></label>
+          <select id="prefMonth">
+            <option value="">— Select month —</option>
+            <option>January 2026</option>
+            <option>February 2026</option>
+            <option>March 2026</option>
+            <option>April 2026</option>
+            <option>May 2026</option>
+            <option>June 2026</option>
+            <option>July 2026</option>
+            <option>August 2026</option>
+            <option>September 2026</option>
+            <option>October 2026</option>
+            <option>November 2026</option>
+            <option>December 2026</option>
+          </select>
+          <span class="error-msg" id="err-prefMonth">Please select a preferred month</span>
+        </div>
+        <div class="field">
+          <label>Preferred Time Slot</label>
+          <select id="prefTime">
+            <option value="">— Select —</option>
+            <option>Morning (9:00–12:00)</option>
+            
+            <option>Evening (20:00–23:00)</option>
+            <option>Flexible / No preference</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label>Special Requirements or Accessibility Needs</label>
+          <textarea id="requirements" placeholder="Let us know if you have any specific requirements..."></textarea>
+        </div>
+      </div>
+
+      <div class="nav-buttons" style="margin-top:28px;">
+        <button class="btn btn-back" onclick="goToStep(1)">← Back</button>
+        <button class="btn btn-next" onclick="goToStep(3)">Continue to Organisation →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STEP 3: ORGANISATION ── -->
+  <div class="card" id="card-3">
+    <div class="card-header">
+      <div class="card-icon">🏢</div>
+      <div class="card-header-text">
+        <h2>Organisation Details</h2>
+        <p>Help us understand your organisational context for a tailored experience</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Booking Type</div>
+      <div class="field" style="margin-bottom:20px;">
+        <div class="radio-group" id="booking-type">
+          <label class="radio-opt selected" onclick="selectRadio(this,'booking-type','Individual — I am paying for myself')">
+            <input type="radio" name="bookingType" value="Individual — I am paying for myself" checked>
+            <div class="radio-dot"></div> Individual — paying for myself
+          </label>
+          <label class="radio-opt" onclick="selectRadio(this,'booking-type','Organisation — my employer is sponsoring me')">
+            <input type="radio" name="bookingType" value="Organisation — my employer is sponsoring me">
+            <div class="radio-dot"></div> Organisation — employer sponsored
+          </label>
+          <label class="radio-opt" onclick="selectRadio(this,'booking-type','Group booking — I am registering a team')">
+            <input type="radio" name="bookingType" value="Group booking — I am registering a team">
+            <div class="radio-dot"></div> Group — registering a team
+          </label>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <div class="section-label">Organisation Information</div>
+      <div class="field-grid">
+        <div class="field">
+          <label>Organisation / Company Name</label>
+          <input type="text" id="orgName" placeholder="e.g. Buildex Lebanon Sarl">
+        </div>
+        <div class="field">
+          <label>Organisation Type</label>
+          <select id="orgType">
+            <option value="">— Select —</option>
+            <option>Private Company / Corporate</option>
+            <option>MSME / Small Business</option>
+            <option>NGO / CSO</option>
+            <option>INGO</option>
+            <option>UN Agency</option>
+            <option>Government Body</option>
+            <option>Consultancy / Freelance</option>
+            <option>University / Academic</option>
+            <option>Individual / Self-employed</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Organisation Website</label>
+          <input type="text" id="orgWebsite" placeholder="www.yourorganisation.com">
+        </div>
+        <div class="field">
+          <label>Number of Staff Registering</label>
+          <select id="numStaff">
+            <option value="1">1 (Individual)</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6–10">6–10</option>
+            <option value="11–15">11–15</option>
+            <option value="16+">16+ (custom quote)</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label>Billing Contact Name & Email (if different from above)</label>
+          <input type="text" id="billingContact" placeholder="Name — email@organisation.com">
+        </div>
+      </div>
+
+      <hr class="divider">
+      <div class="section-label">Learning Goals</div>
+      <div class="field-grid cols-1">
+        <div class="field">
+          <label>What do you hope to achieve from this training? <span class="req">*</span></label>
+          <textarea id="goals" placeholder="Briefly describe your learning goals or what challenge you are trying to solve..." style="min-height:120px;"></textarea>
+          <span class="error-msg" id="err-goals">Please share your learning goals</span>
+        </div>
+        <div class="field">
+          <label>Are you interested in additional Buildex services?</label>
+          <div class="checkbox-group" id="addServices">
+            <label class="check-opt" onclick="toggleCheck(this)">
+              <input type="checkbox" value="Grant Writing / Proposal Support">
+              <div class="check-box"></div> Grant / Proposal Support
+            </label>
+            <label class="check-opt" onclick="toggleCheck(this)">
+              <input type="checkbox" value="Business Strategy Consultancy">
+              <div class="check-box"></div> Strategy Consultancy
+            </label>
+            <label class="check-opt" onclick="toggleCheck(this)">
+              <input type="checkbox" value="Customised In-House Training">
+              <div class="check-box"></div> In-House Training
+            </label>
+            <label class="check-opt" onclick="toggleCheck(this)">
+              <input type="checkbox" value="Coaching / Mentoring">
+              <div class="check-box"></div> Coaching / Mentoring
+            </label>
+            <label class="check-opt" onclick="toggleCheck(this)">
+              <input type="checkbox" value="AI Tools Implementation">
+              <div class="check-box"></div> AI Implementation
+            </label>
+            <label class="check-opt" onclick="toggleCheck(this)">
+              <input type="checkbox" value="Marketing & Brand Strategy">
+              <div class="check-box"></div> Marketing & Brand
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons" style="margin-top:28px;">
+        <button class="btn btn-back" onclick="goToStep(2)">← Back</button>
+        <button class="btn btn-next" onclick="goToStep(4)">Review My Application →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STEP 4: REVIEW ── -->
+  <div class="card" id="card-4">
+    <div class="card-header">
+      <div class="card-icon">✅</div>
+      <div class="card-header-text">
+        <h2>Review & Submit</h2>
+        <p>Please review your details before submitting</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Application Summary</div>
+      <div class="summary-box" id="summaryBox"></div>
+
+      <div class="section-label">Confirmation & Agreement</div>
+      <div class="field-grid cols-1" style="gap:12px;">
+        <label class="check-opt" onclick="toggleCheck(this)" id="chk-terms">
+          <input type="checkbox" id="agreeTerms">
+          <div class="check-box"></div>
+          I agree to Buildex Lebanon's terms and conditions, cancellation policy, and payment terms
+        </label>
+        <label class="check-opt" onclick="toggleCheck(this)" id="chk-comms">
+          <input type="checkbox" id="agreeComms">
+          <div class="check-box"></div>
+          I consent to receive training updates, newsletters, and programme announcements from Buildex Lebanon
+        </label>
+      </div>
+      <span class="error-msg" id="err-terms" style="margin-top:8px;"></span>
+
+      <div class="nav-buttons" style="margin-top:28px;">
+        <button class="btn btn-back" onclick="goToStep(3)">← Back</button>
+        <button class="btn btn-submit" onclick="submitForm()">Submit Registration →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-page" id="successPage">
+    <div class="success-icon">✓</div>
+    <h2>Registration Received!</h2>
+    <p>Thank you for registering with Buildex Lebanon. Our team will review your application and contact you within 24 hours with confirmation and payment instructions.</p>
+    <div class="success-ref">
+      <div class="ref-label">Your Reference Number</div>
+      <div class="ref-num" id="refNum">BLD-2026-0000</div>
+    </div>
+    <p style="font-size:13px;">📧 A confirmation has been sent to <strong id="confirmEmail"></strong><br>
+    For questions: <a href="mailto:info@buildexlebanon.com" style="color:var(--teal);">info@buildexlebanon.com</a> · +961 71 69 96 70</p>
+  </div>
+
+</div><!-- /form-wrapper -->
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <p>
+    <strong style="color:rgba(255,255,255,0.8)">Buildex Lebanon Sarl</strong><br>
+    Baabda, Lebanon &nbsp;·&nbsp;
+    <a href="mailto:info@buildexlebanon.com">info@buildexlebanon.com</a> &nbsp;·&nbsp;
+    +961 71 69 96 70 &nbsp;·&nbsp;
+    <a href="https://www.buildexlebanon.com">www.buildexlebanon.com</a><br>
+    <span style="color:rgba(255,255,255,0.3); font-size:11px;">© 2026 Buildex Lebanon. All rights reserved. Unlocking Potential · Driving Business Growth.</span>
+  </p>
+</footer>
+
+<script>
+// ── COURSE DATA ────────────────────────────────────────────────────────────
+const COURSES = [
+  {no:"01",title:"From Vision to Strategy",subtitle:"Strategic Planning for SMEs & Growing Businesses",pillar:"Strategy",dur:"2 Days",cat:"L",price:{ind:299,eb:255,grp:249,org:2600}},
+  {no:"02",title:"Family Business Governance & Succession Planning",subtitle:"Structuring for the Next Generation",pillar:"Strategy",dur:"2 Days",cat:"L",price:{ind:299,eb:255,grp:249,org:2600}},
+  {no:"03",title:"Market Entry Strategies for MENA & Africa",subtitle:"Expanding Beyond Borders",pillar:"Strategy",dur:"2 Days",cat:"L",price:{ind:299,eb:255,grp:249,org:2600}},
+  {no:"04",title:"Business Model Innovation",subtitle:"Redesigning for Resilience and Scalability",pillar:"Strategy",dur:"1.5 Days",cat:"M",price:{ind:249,eb:212,grp:209,org:2200}},
+  {no:"05",title:"Entrepreneurship Fundamentals",subtitle:"From Idea to Viable Business",pillar:"Strategy",dur:"2 Days",cat:"L",price:{ind:299,eb:255,grp:249,org:2600}},
+  {no:"06",title:"Training of Trainers (ToT)",subtitle:"Designing and Delivering High-Impact Learning",pillar:"Leadership",dur:"3 Days",cat:"XL",price:{ind:399,eb:339,grp:329,org:3400}},
+  {no:"07",title:"Leadership in Complexity",subtitle:"Managing Teams in Crisis and Transition Contexts",pillar:"Leadership",dur:"2 Days",cat:"L",price:{ind:299,eb:255,grp:249,org:2600}},
+  {no:"08",title:"Coaching Skills for Managers",subtitle:"Building a Coaching Culture",pillar:"Leadership",dur:"1.5 Days",cat:"M",price:{ind:249,eb:212,grp:209,org:2200}},
+  {no:"09",title:"Performance Management Systems",subtitle:"Setting KPIs That Drive Results",pillar:"Leadership",dur:"1.5 Days",cat:"M",price:{ind:249,eb:212,grp:209,org:2200}},
+  {no:"10",title:"Team Dynamics & Conflict Resolution",subtitle:"Building High-Performing Teams",pillar:"Leadership",dur:"1.5 Days",cat:"M",price:{ind:249,eb:212,grp:209,org:2200}},
+  {no:"11",title:"Brand Strategy for Small Businesses",subtitle:"Positioning, Identity & Visibility",pillar:"Marketing",dur:"1.5 Days",cat:"M",price:{ind:249,eb:212,grp:209,org:2200}},
+  {no:"12",title:"B2B Sales & Partnership Development",subtitle:"From Prospecting to Closing",pillar:"Marketing",dur:"2 Days",cat:"L",price:{ind:299,eb:255,grp:249,org:2600}},
+  {no:"13",title:"Digital Marketing Essentials",subtitle:"Social Media, SEO & Content Strategy",pillar:"Marketing",dur:"2 Days",cat:"L",price:{ind:299,eb:255,grp:249,org:2600}},
+  {no:"14",title:"Go-to-Market Strategy",subtitle:"Launching Products & Services in Competitive Markets",pillar:"Marketing",dur:"1.5 Days",cat:"M",price:{ind:249,eb:212,grp:209,org:2200}},
+  {no:"15",title:"Customer Experience Excellence",subtitle:"Turning Clients into Advocates",pillar:"Marketing",dur:"1 Day",cat:"S",price:{ind:199,eb:169,grp:169,org:1800}},
+  {no:"16",title:"AI Tools for Organisations, MSMEs & NGOs ★",subtitle:"Practical AI Integration Using the RCTF Framework",pillar:"AI & Digital",dur:"3 Days",cat:"XL",price:{ind:399,eb:339,grp:329,org:3400}},
+  {no:"17",title:"Generative AI for Marketing & Communications",subtitle:"ChatGPT, Canva AI & Beyond",pillar:"AI & Digital",dur:"1.5 Days",cat:"M",price:{ind:249,eb:212,grp:209,org:2200}},
+  {no:"18",title:"AI for Project Management & Reporting",subtitle:"Automating Workflows and Donor Reports",pillar:"AI & Digital",dur:"1 Day",cat:"S",price:{ind:199,eb:169,grp:169,org:1800}},
+  {no:"19",title:"Digital Transformation Roadmap for SMEs",subtitle:"Where to Start and How to Scale",pillar:"AI & Digital",dur:"1.5 Days",cat:"M",price:{ind:249,eb:212,grp:209,org:2200}},
+  {no:"20",title:"CRM Essentials for Business Growth",subtitle:"Using Digital Tools to Manage Clients and Pipeline",pillar:"AI & Digital",dur:"1 Day",cat:"S",price:{ind:199,eb:169,grp:169,org:1800}},
+  {no:"21",title:"Financial Literacy for Non-Financial Managers",subtitle:"Reading Numbers, Making Decisions",pillar:"Finance",dur:"1.5 Days",cat:"M",price:{ind:249,eb:212,grp:209,org:2200}},
+  {no:"22",title:"Budgeting & Cost Control for SMEs",subtitle:"Staying Lean Without Losing Quality",pillar:"Finance",dur:"1 Day",cat:"S",price:{ind:199,eb:169,grp:169,org:1800}},
+  {no:"23",title:"Operational Excellence & Process Optimization",subtitle:"Lean Thinking in Practice",pillar:"Finance",dur:"2 Days",cat:"L",price:{ind:299,eb:255,grp:249,org:2600}},
+  {no:"24",title:"Risk Management Essentials",subtitle:"Identifying and Mitigating Business Risks",pillar:"Finance",dur:"1 Day",cat:"S",price:{ind:199,eb:169,grp:169,org:1800}},
+  {no:"25",title:"ERP Fundamentals",subtitle:"Getting the Most from Your Business Systems",pillar:"Finance",dur:"1.5 Days",cat:"M",price:{ind:249,eb:212,grp:209,org:2200}},
+  {no:"26",title:"Grant Writing Masterclass",subtitle:"Writing Winning Proposals for EU, GIZ, UN & FCDO",pillar:"Grants & MEL",dur:"3 Days",cat:"XL",price:{ind:399,eb:339,grp:329,org:3400}},
+  {no:"27",title:"Concept Note Development",subtitle:"From Idea to Fundable Framework",pillar:"Grants & MEL",dur:"1 Day",cat:"S",price:{ind:199,eb:169,grp:169,org:1800}},
+  {no:"28",title:"Project Design & Logical Framework (LogFrame)",subtitle:"Theory of Change in Practice",pillar:"Grants & MEL",dur:"1.5 Days",cat:"M",price:{ind:249,eb:212,grp:209,org:2200}},
+  {no:"29",title:"Monitoring, Evaluation & Learning (MEL)",subtitle:"Building Accountability Into Your Projects",pillar:"Grants & MEL",dur:"2 Days",cat:"L",price:{ind:299,eb:255,grp:249,org:2600}},
+  {no:"30",title:"Donor Intelligence & Funding Landscape",subtitle:"Mapping Opportunities Across MENA & Africa",pillar:"Grants & MEL",dur:"1 Day",cat:"S",price:{ind:199,eb:169,grp:169,org:1800}},
+  {no:"31",title:"ESG Fundamentals for Businesses",subtitle:"What It Means and Why It Matters Now",pillar:"Sustainability",dur:"1 Day",cat:"S",price:{ind:199,eb:169,grp:169,org:1800}},
+  {no:"32",title:"Green Business Practices for MSMEs",subtitle:"Sustainability on a Small Budget",pillar:"Sustainability",dur:"1 Day",cat:"S",price:{ind:199,eb:169,grp:169,org:1800}},
+  {no:"33",title:"Community-Centred Project Design",subtitle:"Participatory Approaches for Development Actors",pillar:"Sustainability",dur:"1.5 Days",cat:"M",price:{ind:249,eb:212,grp:209,org:2200}},
+  {no:"34",title:"Circular Economy in Practice",subtitle:"Business Models That Reduce, Reuse, Regenerate",pillar:"Sustainability",dur:"1 Day",cat:"S",price:{ind:199,eb:169,grp:169,org:1800}},
+  {no:"35",title:"Climate Resilience & Adaptive Strategies",subtitle:"Preparing Organisations for Environmental Change",pillar:"Sustainability",dur:"1.5 Days",cat:"M",price:{ind:249,eb:212,grp:209,org:2200}},
+  {no:"36",title:"Effective Communication & Presentation Skills",subtitle:"Influence, Clarity & Confidence",pillar:"Soft Skills",dur:"1.5 Days",cat:"M",price:{ind:249,eb:212,grp:209,org:2200}},
+  {no:"37",title:"Negotiation Skills for Business Professionals",subtitle:"Win-Win Frameworks",pillar:"Soft Skills",dur:"1.5 Days",cat:"M",price:{ind:249,eb:212,grp:209,org:2200}},
+  {no:"38",title:"Time Management & Personal Productivity",subtitle:"Working Smarter in High-Pressure Environments",pillar:"Soft Skills",dur:"1 Day",cat:"S",price:{ind:199,eb:169,grp:169,org:1800}},
+  {no:"39",title:"Emotional Intelligence in the Workplace",subtitle:"Leading and Collaborating with Awareness",pillar:"Soft Skills",dur:"1 Day",cat:"S",price:{ind:199,eb:169,grp:169,org:1800}},
+  {no:"40",title:"Cross-Cultural Communication",subtitle:"Working Across Arab, African & International Contexts",pillar:"Soft Skills",dur:"1 Day",cat:"S",price:{ind:199,eb:169,grp:169,org:1800}},
+];
+
+const PILLAR_COLORS = {
+  "Strategy":     {bg:"#E8EDF8",fg:"#2c3e8a"},
+  "Leadership":   {bg:"#EDE8F8",fg:"#5a2c8a"},
+  "Marketing":    {bg:"#F8E8EE",fg:"#8a2c52"},
+  "AI & Digital": {bg:"#E8F6F8",fg:"#1A8FA0"},
+  "Finance":      {bg:"#FDF6E3",fg:"#8a6c1a"},
+  "Grants & MEL": {bg:"#F3E8F8",fg:"#6c2c8a"},
+  "Sustainability":{bg:"#E8F5E9",fg:"#1e7e34"},
+  "Soft Skills":  {bg:"#FBE9E7",fg:"#8a3a2c"},
+};
+
+// ── STATE ──────────────────────────────────────────────────────────────────
+let selectedCourse = null;
+let selectedTier = null;
+let currentStep = 1;
+let activePillar = 'all';
+
+// ── RENDER COURSES ─────────────────────────────────────────────────────────
+function renderCourses() {
+  const grid = document.getElementById('coursesGrid');
+  const search = document.getElementById('courseSearch').value.toLowerCase();
+  const filtered = COURSES.filter(c => {
+    const matchPillar = activePillar === 'all' || c.pillar === activePillar;
+    const matchSearch = !search || c.title.toLowerCase().includes(search) || c.pillar.toLowerCase().includes(search) || c.subtitle.toLowerCase().includes(search);
+    return matchPillar && matchSearch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="no-results">No courses match your search. Try a different keyword or pillar.</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(c => {
+    const col = PILLAR_COLORS[c.pillar] || {bg:'#eee',fg:'#333'};
+    const isSelected = selectedCourse && selectedCourse.no === c.no;
+    return `
+      <div class="course-card ${isSelected ? 'selected' : ''}" onclick="selectCourse('${c.no}')">
+        <div class="check-mark">✓</div>
+        <div class="course-pillar-tag" style="background:${col.bg};color:${col.fg}">${c.pillar}</div>
+        <div class="course-num">Course ${c.no}</div>
+        <div class="course-title-text">${c.title}</div>
+        <div class="course-meta">
+          <span>📅 ${c.dur}</span>
+          <span>💻 Online</span>
+          <span>💵 From $${c.price.eb}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function filterCourses() { renderCourses(); }
+
+function filterPillar(btn, pillar) {
+  activePillar = pillar;
+  document.querySelectorAll('.pillar-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCourses();
+}
+
+function selectCourse(no) {
+  selectedCourse = COURSES.find(c => c.no === no);
+  selectedTier = null;
+  renderCourses();
+  showPricing();
+  document.getElementById('err-course').style.display = 'none';
+}
+
+function showPricing() {
+  if (!selectedCourse) return;
+  const c = selectedCourse;
+  const display = document.getElementById('pricingDisplay');
+  display.classList.add('show');
+
+  const tiers = [
+    {key:'ind', label:'Individual', note:'Standard rate', price:c.price.ind, cls:''},
+    
+    {key:'grp', label:'Group (5+)', note:'Per person rate', price:c.price.grp, cls:''},
+    {key:'org', label:'Org Flat ≤15', note:'Up to 15 participants', price:c.price.org, cls:''},
+  ];
+
+  document.getElementById('pricingTiers').innerHTML = tiers.map(t => `
+    <div class="pricing-tier ${t.cls} ${selectedTier===t.key?'selected':''}" onclick="selectTier('${t.key}')">
+      <div class="tier-name">${t.label}</div>
+      <div class="tier-price">$${t.price.toLocaleString()}<span>${t.key==='org'?' flat':' /pp'}</span></div>
+      <div class="tier-note">${t.note}</div>
+    </div>`).join('');
+}
+
+function selectTier(key) {
+  selectedTier = key;
+  showPricing();
+  document.getElementById('err-tier').style.display = 'none';
+}
+
+// ── RADIO / CHECKBOX ───────────────────────────────────────────────────────
+function selectRadio(el, groupId, val) {
+  document.querySelectorAll(`#${groupId} .radio-opt`).forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('selected');
+}
+
+// ── STEP NAVIGATION ────────────────────────────────────────────────────────
+function goToStep(step) {
+  if (step > currentStep && !validateStep(currentStep)) return;
+
+  // Update cards
+  for (let i = 1; i <= 4; i++) {
+    const card = document.getElementById(`card-${i}`);
+    card.classList.toggle('active', i === step);
+  }
+
+  // Update step indicators
+  for (let i = 1; i <= 4; i++) {
+    const ind = document.getElementById(`step-ind-${i}`);
+    ind.classList.remove('active', 'done');
+    if (i < step) ind.classList.add('done');
+    if (i === step) ind.classList.add('active');
+  }
+
+  currentStep = step;
+  if (step === 4) buildSummary();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ── VALIDATION ─────────────────────────────────────────────────────────────
+function validateStep(step) {
+  let valid = true;
+
+  if (step === 1) {
+    const fields = ['firstName','lastName','email','country','jobTitle','sector'];
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      const err = document.getElementById(`err-${id}`);
+      if (!el.value.trim()) {
+        el.classList.add('error'); if(err){ err.classList.add('show'); } valid = false;
+      } else {
+        el.classList.remove('error'); if(err){ err.classList.remove('show'); }
+      }
+    });
+    // Phone
+    const phone = document.getElementById('phone');
+    const errPhone = document.getElementById('err-phone');
+    if (!phone.value.trim()) {
+      phone.classList.add('error'); errPhone.classList.add('show'); valid = false;
+    } else {
+      phone.classList.remove('error'); errPhone.classList.remove('show');
+    }
+    // Email format
+    const email = document.getElementById('email');
+    if (email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+      email.classList.add('error');
+      document.getElementById('err-email').classList.add('show');
+      valid = false;
+    }
+  }
+
+  if (step === 2) {
+    if (!selectedCourse) {
+      const err = document.getElementById('err-course');
+      err.textContent = 'Please select a course to continue';
+      err.style.display = 'block';
+      valid = false;
+    }
+    if (!selectedTier) {
+      const err = document.getElementById('err-tier');
+      err.textContent = 'Please select a pricing tier';
+      err.style.display = 'block';
+      valid = false;
+    }
+    const month = document.getElementById('prefMonth');
+    const errMonth = document.getElementById('err-prefMonth');
+    if (!month.value) {
+      month.classList.add('error'); errMonth.classList.add('show'); valid = false;
+    } else {
+      month.classList.remove('error'); errMonth.classList.remove('show');
+    }
+  }
+
+  if (step === 3) {
+    const goals = document.getElementById('goals');
+    const errGoals = document.getElementById('err-goals');
+    if (!goals.value.trim()) {
+      goals.classList.add('error'); errGoals.classList.add('show'); valid = false;
+    } else {
+      goals.classList.remove('error'); errGoals.classList.remove('show');
+    }
+  }
+
+  return valid;
+}
+
+// ── BUILD SUMMARY ──────────────────────────────────────────────────────────
+function buildSummary() {
+  const tierLabels = {ind:'Individual (Standard)',grp:'Group per person (5+)',org:'Organisation Flat (≤15 pax)'};
+  const tierPrice = selectedCourse ? selectedCourse.price[selectedTier] : 0;
+  const tierLabel = tierLabels[selectedTier] || '—';
+  const lang = document.querySelector('input[name="language"]:checked')?.value || '—';
+  const bookingType = document.querySelector('input[name="bookingType"]:checked')?.value || '—';
+  const services = [...document.querySelectorAll('#addServices .check-opt.selected')].map(el => el.querySelector('input').value).join(', ') || 'None selected';
+
+  const rows = [
+    ['Full Name', `${document.getElementById('firstName').value} ${document.getElementById('lastName').value}`],
+    ['Email', document.getElementById('email').value],
+    ['Phone', document.getElementById('phone').value],
+    ['Country', document.getElementById('country').value],
+    ['Sector', document.getElementById('sector').value],
+    ['Job Title', document.getElementById('jobTitle').value],
+    ['Language', lang],
+    ['', ''],
+    ['Selected Course', selectedCourse ? `Course ${selectedCourse.no}: ${selectedCourse.title}` : '—'],
+    ['Pillar', selectedCourse?.pillar || '—'],
+    ['Duration', selectedCourse?.dur || '—'],
+    ['Pricing Tier', tierLabel],
+    ['Preferred Month', document.getElementById('prefMonth').value],
+    ['', ''],
+    ['Booking Type', bookingType],
+    ['Organisation', document.getElementById('orgName').value || 'Not provided'],
+    ['No. of Participants', document.getElementById('numStaff').value],
+    ['Additional Services', services],
+  ];
+
+  const box = document.getElementById('summaryBox');
+  box.innerHTML = rows.map(([label, value]) => {
+    if (!label && !value) return '<hr style="border:none;border-top:1px solid var(--border);margin:4px 0">';
+    return `<div class="summary-row"><span class="s-label">${label}</span><span class="s-value">${value || '—'}</span></div>`;
+  }).join('');
+
+  box.innerHTML += `
+    <div class="summary-total">
+      <span class="t-label">Amount Due (USD)</span>
+      <span class="t-price">$${tierPrice ? tierPrice.toLocaleString() : '—'}</span>
+    </div>`;
+}
+
+// ── SUBMIT ─────────────────────────────────────────────────────────────────
+async function submitForm() {
+  const termsChecked = document.getElementById('chk-terms').classList.contains('selected');
+  const errTerms = document.getElementById('err-terms');
+  if (!termsChecked) {
+    errTerms.textContent = 'Please agree to the terms and conditions to proceed';
+    errTerms.style.display = 'block';
+    return;
+  }
+  errTerms.style.display = 'none';
+
+  // ── Collect all form data ──
+  const tierLabels = {ind:'Individual (Standard)',grp:'Group per person (5+)',org:'Organisation Flat (≤15 pax)'};
+  const lang     = document.querySelector('input[name="language"]:checked')?.value || '—';
+  const booking  = document.querySelector('input[name="bookingType"]:checked')?.value || '—';
+  const services = [...document.querySelectorAll('#addServices .check-opt.selected')].map(el => el.querySelector('input').value).join(', ') || 'None';
+  const ref      = `BLD-2026-${String(Math.floor(Math.random()*9000)+1000)}`;
+  const tierPrice= selectedCourse ? `$${selectedCourse.price[selectedTier].toLocaleString()}` : '—';
+
+  const payload = {
+    // ── Formspree routing ──
+    _replyto:  document.getElementById('email').value,
+    _subject:  `New Training Registration — ${selectedCourse?.title || 'Unknown'} [${ref}]`,
+
+    // ── Reference ──
+    "Reference Number":        ref,
+
+    // ── Personal details ──
+    "First Name":              document.getElementById('firstName').value,
+    "Last Name":               document.getElementById('lastName').value,
+    "Email":                   document.getElementById('email').value,
+    "Phone / WhatsApp":        document.getElementById('phone').value,
+    "Country":                 document.getElementById('country').value,
+    "Preferred Language":      lang,
+    "Job Title":               document.getElementById('jobTitle').value,
+    "Years of Experience":     document.getElementById('experience').value || 'Not specified',
+    "Sector":                  document.getElementById('sector').value,
+    "How They Heard About Us": document.getElementById('source').value || 'Not specified',
+
+    // ── Course selection ──
+    "Course Number":           selectedCourse?.no || '—',
+    "Course Title":            selectedCourse?.title || '—',
+    "Pillar":                  selectedCourse?.pillar || '—',
+    "Duration":                selectedCourse?.dur || '—',
+    "Pricing Tier":            tierLabels[selectedTier] || '—',
+    "Amount Due (USD)":        tierPrice,
+    "Preferred Month":         document.getElementById('prefMonth').value,
+    "Preferred Time Slot":     document.getElementById('prefTime').value || 'No preference',
+    "Special Requirements":    document.getElementById('requirements').value || 'None',
+
+    // ── Organisation ──
+    "Booking Type":            booking,
+    "Organisation Name":       document.getElementById('orgName').value || 'Not provided',
+    "Organisation Type":       document.getElementById('orgType').value || 'Not specified',
+    "Organisation Website":    document.getElementById('orgWebsite').value || 'Not provided',
+    "Number of Participants":  document.getElementById('numStaff').value,
+    "Billing Contact":         document.getElementById('billingContact').value || 'Same as registrant',
+    "Learning Goals":          document.getElementById('goals').value,
+    "Additional Services":     services,
+    "Comms Consent":           document.getElementById('chk-comms').classList.contains('selected') ? 'Yes' : 'No',
+  };
+
+  // ── Disable submit button during request ──
+  const btn = document.querySelector('.btn-submit');
+  btn.textContent = 'Submitting…';
+  btn.disabled = true;
+  btn.style.opacity = '0.7';
+
+  try {
+    // ── POST to Formspree ──
+    // IMPORTANT: Replace YOUR_FORM_ID below with the ID from your Formspree account
+    // Steps: 1. Go to formspree.io  2. Sign up free  3. Create new form
+    //        4. Set email to info@buildexlebanon.com  5. Copy the form ID (e.g. xpwqabcd)
+    const FORMSPREE_ID = 'xwvynyql'; // info@buildexlebanon.com
+
+    const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body:    JSON.stringify(payload)
+    });
+
+    if (!res.ok && FORMSPREE_ID !== 'YOUR_FORM_ID') {
+      throw new Error('Submission failed');
+    }
+
+    // ── Show success ──
+    for (let i = 1; i <= 4; i++) document.getElementById(`card-${i}`).classList.remove('active');
+    document.getElementById('successPage').classList.add('show');
+    document.getElementById('refNum').textContent = ref;
+    document.getElementById('confirmEmail').textContent = document.getElementById('email').value;
+
+    for (let i = 1; i <= 4; i++) {
+      const ind = document.getElementById(`step-ind-${i}`);
+      ind.classList.remove('active');
+      ind.classList.add('done');
+    }
+
+    window.scrollTo({top: 0, behavior: 'smooth'});
+
+  } catch (err) {
+    // ── Re-enable button on error ──
+    btn.textContent = 'Submit Registration →';
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    alert('There was a problem submitting your registration. Please try again or contact info@buildexlebanon.com directly.');
+  }
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+renderCourses();
+</script>
+</body>
+</html>
